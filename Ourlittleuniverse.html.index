@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two Hearts, One Little Universe ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;1,500&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:linear-gradient(145deg,#fff0f6,#eee8ff,#fff7fb);
+ color:#665273;
+ font-family:'DM Sans',sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+.screen{
+ display:none;
+ min-height:100vh;
+ padding:35px 20px;
+ text-align:center;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ animation:fade .7s;
+ position:relative;
+ z-index:1;
+}
+
+.screen.active{display:flex}
+
+@keyframes fade{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.script{
+ font-family:'Great Vibes',cursive;
+ color:#b66e98;
+ font-size:clamp(45px,12vw,70px);
+}
+
+h2{
+ font-family:'Playfair Display',serif;
+ font-size:30px;
+ margin:12px 0;
+}
+
+.small{
+ letter-spacing:3px;
+ text-transform:uppercase;
+ font-size:11px;
+ color:#a58bb8;
+}
+
+.note{
+ max-width:440px;
+ font-size:14px;
+ line-height:1.9;
+ margin:18px auto;
+ color:#766780;
+}
+
+button{cursor:pointer;font-family:inherit}
+
+.primary{
+ border:0;
+ background:linear-gradient(120deg,#d994b5,#a99ad9);
+ color:white;
+ padding:14px 27px;
+ border-radius:40px;
+ margin-top:20px;
+ font-size:14px;
+ box-shadow:0 8px 20px #c7a4c655;
+}
+
+.envelope{
+ font-size:95px;
+ margin:25px;
+ animation:float 3s infinite ease-in-out;
+}
+
+@keyframes float{
+ 50%{transform:translateY(-13px) rotate(4deg)}
+}
+
+.content{width:100%;max-width:520px}
+
+.menu{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:13px;
+ margin-top:25px;
+ width:100%;
+}
+
+.menu button{
+ background:#ffffffbb;
+ border:1px solid #ead8ed;
+ border-radius:20px;
+ padding:22px 8px;
+ color:#665273;
+}
+
+.menu span{
+ display:block;
+ font-size:30px;
+ margin-bottom:8px;
+}
+
+.card{
+ background:#ffffffb9;
+ border:1px solid #f0d9e9;
+ border-radius:22px;
+ padding:23px 18px;
+ margin:14px 0;
+ box-shadow:0 8px 25px #aa8eb51c;
+ width:100%;
+}
+
+.card h3{
+ font-family:'Playfair Display',serif;
+ font-size:22px;
+ margin-bottom:12px;
+}
+
+.card p{font-size:14px;line-height:1.8}
+
+.back{
+ background:#ffffffaa;
+ border:1px solid #d8c6e7;
+ color:#765e91;
+ border-radius:30px;
+ padding:11px 22px;
+ margin-top:20px;
+}
+
+.heart-card{
+ width:100%;
+ text-align:left;
+ background:#fffafd;
+ border:1px solid #f0d6e7;
+ border-radius:18px;
+ padding:18px;
+ margin:8px 0;
+ color:#665273;
+}
+
+.answer{
+ display:none;
+ margin-top:12px;
+ font-size:14px;
+ line-height:1.8;
+}
+
+.heart-card.open .answer{display:block}
+.hint{font-size:11px;color:#b77c9e;margin-top:5px}
+
+.photo{
+ background:white;
+ padding:12px 12px 30px;
+ max-width:290px;
+ margin:15px auto;
+ transform:rotate(-2deg);
+ box-shadow:0 8px 20px #765e9125;
+}
+
+.photo img{
+ width:100%;
+ aspect-ratio:1;
+ object-fit:cover;
+ background:#f4e6f1;
+}
+
+.photo p{
+ font-family:'Great Vibes',cursive;
+ font-size:27px;
+ margin-top:12px;
+}
+
+.upload{font-size:12px;max-width:100%;margin:10px}
+
+.letter{
+ text-align:left;
+ font-family:'Playfair Display',serif;
+ font-size:16px;
+ line-height:2;
+}
+
+.gift{font-size:65px;cursor:pointer}
+.hidden-message{display:none;margin-top:15px;line-height:1.8;font-size:14px}
+
+#petals{
+ position:fixed;
+ inset:0;
+ overflow:hidden;
+ pointer-events:none;
+ z-index:5;
+}
+
+.petal{
+ position:absolute;
+ top:-30px;
+ animation:fall linear infinite;
+ opacity:.6;
+}
+
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+
+footer{font-size:12px;color:#a28eaa;margin-top:25px}
+audio{width:100%;margin-top:15px}
+</style>
+</head>
+
+<body>
+
+<div id="petals"></div>
+
+<section class="screen active" id="welcome">
+ <p class="small">A little surprise for someone special</p>
+ <div class="envelope">💌</div>
+ <h1 class="script">My dearest Vashu...</h1>
+ <p class="note">
+ I made a tiny universe for us.<br>
+ A place where distance feels smaller<br>
+ and love has its own little home.
+ </p>
+ <button class="primary" onclick="show('home')">
+ Open your surprise ♡
+ </button>
+ <footer>Made with love, just for you.</footer>
+</section>
+
+<section class="screen" id="home">
+ <div class="content">
+  <p class="small">07 December 2026</p>
+  <h1 class="script">Two Hearts, One Little Universe</h1>
+  <p class="note">Happy two months, Vashudev Satyam! ♡<br>Different places, one little universe.</p>
+
+  <div class="menu">
+   <button onclick="show('story')"><span>🌷</span>Our story</button>
+   <button onclick="show('gallery')"><span>📸</span>Our memories</button>
+   <button onclick="show('reasons')"><span>💗</span>Why I adore you</button>
+   <button onclick="show('letters')"><span>💌</span>Love letters</button>
+   <button onclick="show('music')"><span>🎵</span>Our song</button>
+   <button onclick="show('gifts')"><span>🎁</span>Little surprises</button>
+  </div>
+
+  <button class="primary" onclick="show('ending')">One last thing...</button>
+ </div>
+</section>
+
+<section class="screen" id="story">
+ <div class="content">
+  <p class="small">Chapter one</p>
+  <h2>Our little story ♡</h2>
+
+  <div class="card">
+   <h3>Two months of us</h3>
+   <p>Two months may sound like a little while, but look at all the feelings that can fit inside such a small amount of time.</p>
+  </div>
+
+  <div class="card">
+   <h3>Different places</h3>
+   <p>We may not be beside each other physically, but you still find ways to make ordinary days feel special.</p>
+  </div>
+
+  <div class="card">
+   <h3>More chapters to write</h3>
+   <p>Our story is still being written. I hope we keep filling its pages with little moments of happiness.</p>
+  </div>
+
+  <button class="back" onclick="show('home')">← Back home</button>
+ </div>
+</section>
+
+<section class="screen" id="gallery">
+ <div class="content">
+  <p class="small">Little pieces of us</p>
+  <h2>Our memory garden</h2>
+  <p class="note">Choose photos from your device to add them to your gallery.</p>
+
+  <div class="card">
+   <div class="photo">
+    <img id="img1" alt="Our photo">
+    <p>A little piece of us ♡</p>
+   </div>
+   <input class="upload" type="file" accept="image/*" onchange="loadPhoto(event,'img1')">
+  </div>
+
+  <div class="card">
+   <div class="photo">
+    <img id="img2" alt="Our photo">
+    <p>My favourite moments.</p>
+   </div>
+   <input class="upload" type="file" accept="image/*" onchange="loadPhoto(event,'img2')">
+  </div>
+
+  <div class="card">
+   <div class="photo">
+    <img id="img3" alt="Our photo">
+    <p>Saved in my heart.</p>
+   </div>
+   <input class="upload" type="file" accept="image/*" onchange="loadPhoto(event,'img3')">
+  </div>
+
+  <button class="back" onclick="show('home')">← Back home</button>
+ </div>
+</section>
+
+<section class="screen" id="reasons">
+ <div class="content">
+  <p class="small">A tiny confession</p>
+  <h2>Why I adore you 💗</h2>
+  <p class="note">Tap each heart to reveal a little secret.</p>
+
+  <button class="heart-card" onclick="reveal(this)">
+   ♡ Reason 01 <div class="hint">Tap to reveal</div>
+   <div class="answer">Because you make my heart feel warm in ways I cannot always explain.</div>
+  </button>
+
+  <button class="heart-card" onclick="reveal(this)">
+   ♡ Reason 02 <div class="hint">Tap to reveal</div>
+   <div class="answer">Because even across the distance, you can make me smile.</div>
+  </button>
+
+  <button class="heart-card" onclick="reveal(this)">
+   ♡ Reason 03 <div class="hint">Tap to reveal</div>
+   <div class="answer">Because being myself with you feels beautiful.</div>
+  </button>
+
+  <button class="heart-card" onclick="reveal(this)">
+   ♡ Reason 04 <div class="hint">Tap to reveal</div>
+   <div class="answer">Because somehow, you have become such a lovely part of my everyday life.</div>
+  </button>
+
+  <button class="back" onclick="show('home')">← Back home</button>
+ </div>
+</section>
+
+<section class="screen" id="letters">
+ <div class="content">
+  <p class="small">Open when you miss me</p>
+  <h2>Letters for you 💌</h2>
+
+  <div class="card">
+   <h3>When you miss me</h3>
+   <p class="letter">
+   Hey Vashu,<br><br>
+   Close your eyes for a moment and imagine me holding your hand. I may not be right beside you, but I hope you always feel how much you mean to me.<br><br>
+   A little hug from my heart to yours. ♡
+   </p>
+  </div>
+
+  <div class="card">
+   <h3>When you need a smile</h3>
+   <p class="letter">A reminder that somewhere, someone is smiling because you exist. Yes, that someone is me. Now go smile too! ♡</p>
+  </div>
+
+  <button class="back" onclick="show('home')">← Back home</button>
+ </div>
+</section>
+
+<section class="screen" id="music">
+ <div class="content">
+  <p class="small">A song for us</p>
+  <h2>Our little melody 🎵</h2>
+  <div class="card">
+   <div style="font-size:65px">🎧</div>
+   <h3>Sapna Jahan</h3>
+   <p>A little melody that reminds me of us.</p>
+   <input class="upload" type="file" accept="audio/*" onchange="loadMusic(event)">
+   <audio id="player" controls></audio>
+  </div>
+  <button class="back" onclick="show('home')">← Back home</button>
+ </div>
+</section>
+
+<section class="screen" id="gifts">
+ <div class="content">
+  <p class="small">A few tiny surprises</p>
+  <h2>Pick a little gift 🎁</h2>
+
+  <div class="card">
+   <div class="gift" onclick="gift(this)">🎁</div>
+   <div class="hidden-message">If I could send you one thing right now, it would be the biggest hug ever. ♡</div>
+  </div>
+
+  <div class="card">
+   <div class="gift" onclick="gift(this)">💝</div>
+   <div class="hidden-message">You have a special place in my heart, and no distance can make that less true.</div>
+  </div>
+
+  <div class="card">
+   <div class="gift" onclick="gift(this)">🌹</div>
+   <div class="hidden-message">A flower for my favourite human. May your days be as lovely as you make mine.</div>
+  </div>
+
+  <button class="back" onclick="show('home')">← Back home</button>
+ </div>
+</section>
+
+<section class="screen" id="ending">
+ <div class="content">
+  <div style="font-size:70px">💗</div>
+  <p class="small">And finally...</p>
+  <h1 class="script">To my Vashu</h1>
+
+  <div class="card">
+   <p class="letter">
+   Different places, one heart.<br><br>
+   Thank you for being a part of my days,
+   my thoughts, and my little universe.<br><br>
+   Here's to us, my Vashu. ♡
+   </p>
+  </div>
+
+  <div style="font-size:45px">🌷✨🌙</div>
+  <button class="back" onclick="show('home')">Visit our universe again ↶</button>
+ </div>
+</section>
+
+<script>
+function show(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function reveal(el){
+ el.classList.toggle('open');
+}
+
+function gift(el){
+ const msg=el.nextElementSibling;
+ msg.style.display=msg.style.display==='block'?'none':'block';
+}
+
+function loadPhoto(event,id){
+ const file=event.target.files[0];
+ if(file){
+  document.getElementById(id).src=URL.createObjectURL(file);
+ }
+}
+
+function loadMusic(event){
+ const file=event.target.files[0];
+ if(file){
+  const player=document.getElementById('player');
+  player.src=URL.createObjectURL(file);
+  player.load();
+ }
+}
+
+const garden=document.getElementById('petals');
+
+for(let i=0;i<18;i++){
+ const p=document.createElement('div');
+ p.className='petal';
+ p.textContent=['🌸','🌷','♡','✿'][i%4];
+ p.style.left=Math.random()*100+'%';
+ p.style.animationDuration=(7+Math.random()*9)+'s';
+ p.style.animationDelay=Math.random()*8+'s';
+ p.style.fontSize=(12+Math.random()*15)+'px';
+ garden.appendChild(p);
+}
+</script>
+
+</body>
+</html>
